@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahesh Medical (महेश मेडिकल) | Chemist & Druggist</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Noto Sans Devanagari -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans Devanagari"', 'sans-serif'],
+                        mr: ['"Noto Sans Devanagari"', '"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        mm: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#0d6b66',
+                            900: '#115e59',
+                            950: '#042f2e',
+                        },
+                        signblue: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom smooth scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Slide-out drawer open state */
+        .drawer-open {
+            transform: translateX(0) !important;
+        }
+        /* Subtle glowing signboard effect */
+        .sign-glow {
+            box-shadow: 0 0 25px rgba(13, 107, 102, 0.18), 0 0 10px rgba(59, 130, 246, 0.12);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-mm-100 selection:text-mm-900">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-mm-950 text-mm-100 text-xs sm:text-sm py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <p class="flex items-center gap-2">
+                <i class="fa-solid fa-star text-amber-400"></i>
+                <span>Rated <strong class="text-white">5.0 ★</strong> on Google (3 Reviews) · Trusted Local Chemist & Druggist</span>
+            </p>
+            <p class="flex items-center gap-2 font-medium">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Open Daily · Closes at <strong class="text-white">11:30 PM (23:30)</strong></span>
+            </p>
+        </div>
+    </div>
+
+    <!-- 1. Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- MM Monogram Logo & Store Name -->
+                <a href="#home" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-11 h-11 rounded-full bg-gradient-to-br from-emerald-500 via-mm-700 to-mm-900 flex items-center justify-center text-white font-extrabold text-base tracking-tighter shadow-md ring-2 ring-emerald-200 group-hover:scale-105 transition-transform">
+                        MM
+                    </div>
+                    <div class="leading-tight">
+                        <span class="block text-lg sm:text-xl font-extrabold text-mm-800 tracking-tight">Mahesh Medical</span>
+                        <span class="block text-xs font-bold text-signblue-600 font-mr">महेश मेडिकल</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Links -->
+                <nav class="hidden lg:flex items-center gap-7 font-semibold text-sm text-slate-600">
+                    <a href="#home" class="hover:text-mm-700 transition-colors">Home</a>
+                    <a href="#categories" class="hover:text-mm-700 transition-colors">Categories</a>
+                    <a href="#products" class="hover:text-mm-700 transition-colors">Products</a>
+                    <a href="#services" class="hover:text-mm-700 transition-colors">Services</a>
+                    <a href="#contact" class="hover:text-mm-700 transition-colors">Contact</a>
+                </nav>
+
+                <!-- Right Side Controls -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <!-- Search Focus Button -->
+                    <button id="nav-search-btn" class="p-2.5 rounded-xl text-slate-600 hover:bg-mm-50 hover:text-mm-700 transition-colors" title="Search medicines" aria-label="Search medicines">
+                        <i class="fa-solid fa-magnifying-glass text-base"></i>
+                    </button>
+
+                    <!-- Store Status Pill -->
+                    <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span>Open till 11:30 PM</span>
+                    </div>
+
+                    <!-- Cart Button -->
+                    <button id="open-cart-btn" class="relative p-2.5 sm:px-3.5 sm:py-2.5 rounded-xl bg-mm-800 hover:bg-mm-700 text-white transition-colors flex items-center gap-2 font-semibold shadow-sm" aria-label="Open cart">
+                        <i class="fa-solid fa-cart-shopping text-base"></i>
+                        <span class="hidden sm:inline text-sm">Cart</span>
+                        <span id="cart-badge" class="absolute -top-1.5 -right-1.5 bg-signblue-600 text-white text-[11px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center border-2 border-white shadow">0</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" class="lg:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100 transition-colors" aria-label="Toggle menu">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-4 space-y-1 shadow-lg">
+            <div class="flex items-center gap-2 px-4 py-2 mb-1 rounded-lg bg-emerald-50 text-emerald-800 text-xs font-bold">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>Open Daily · Closes 11:30 PM (23:30)</span>
+            </div>
+            <a href="#home" class="mobile-link block px-4 py-2.5 rounded-lg font-semibold text-slate-700 hover:bg-mm-50 hover:text-mm-700">Home</a>
+            <a href="#categories" class="mobile-link block px-4 py-2.5 rounded-lg font-semibold text-slate-700 hover:bg-mm-50 hover:text-mm-700">Categories</a>
+            <a href="#products" class="mobile-link block px-4 py-2.5 rounded-lg font-semibold text-slate-700 hover:bg-mm-50 hover:text-mm-700">Products</a>
+            <a href="#services" class="mobile-link block px-4 py-2.5 rounded-lg font-semibold text-slate-700 hover:bg-mm-50 hover:text-mm-700">Services</a>
+            <a href="#contact" class="mobile-link block px-4 py-2.5 rounded-lg font-semibold text-slate-700 hover:bg-mm-50 hover:text-mm-700">Contact</a>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-br from-mm-50 via-white to-signblue-50 pt-10 pb-16 lg:pt-16 lg:pb-24">
+        <!-- Decorative glows -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-mm-200/30 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-signblue-100/50 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Left Content -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <!-- Trust Pill -->
+                    <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-3 px-4 py-1.5 rounded-full bg-white border border-mm-200 shadow-sm text-xs sm:text-sm font-semibold">
+                        <span class="flex items-center gap-1 text-amber-500">
+                            <i class="fa-solid fa-star"></i>
+                            <strong class="text-slate-900">5.0</strong>
+                            <span class="text-slate-500">(3 Google Reviews)</span>
+                        </span>
+                        <span class="text-slate-300">|</span>
+                        <span class="text-emerald-700 font-bold flex items-center gap-1.5">
+                            <i class="fa-regular fa-clock"></i> Open till 11:30 PM
+                        </span>
+                    </div>
+
+                    <!-- Bilingual Headline -->
+                    <h1 class="text-3xl sm:text-5xl lg:text-[52px] font-extrabold text-slate-900 leading-[1.15] tracking-tight">
+                        Mahesh Medical <span class="text-mm-700 font-mr block sm:inline">(महेश मेडिकल)</span>
+                        <span class="block text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-600 mt-2">— Your Trusted Local Pharmacy</span>
+                    </h1>
+
+                    <!-- Tagline matching signboard -->
+                    <p class="text-sm sm:text-base font-semibold text-signblue-600 bg-signblue-50/80 inline-block px-4 py-2 rounded-xl border border-signblue-100">
+                        Allopathic • Ayurvedic • Chemist & Druggist • Surgical • Cosmetics
+                    </p>
+
+                    <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Shop 100% genuine medicines, Ayurvedic remedies, surgical supplies, and trusted cosmetics. Order online for quick home delivery or hassle-free pickup right at our counter.
+                    </p>
+
+                    <!-- Live Hero Medicine Search Bar -->
+                    <div class="max-w-xl mx-auto lg:mx-0">
+                        <div class="flex flex-col sm:flex-row gap-2 bg-white p-2 rounded-2xl shadow-lg border border-mm-200 sign-glow">
+                            <div class="relative flex-1 flex items-center">
+                                <i class="fa-solid fa-magnifying-glass text-mm-600 absolute left-4"></i>
+                                <input type="text" id="hero-search-input" placeholder="Search Dolo, Ashwagandha, Bandage, Cetaphil..." class="w-full pl-11 pr-4 py-3 text-slate-700 bg-transparent focus:outline-none text-sm sm:text-base">
+                            </div>
+                            <button id="hero-search-btn" class="px-6 py-3 rounded-xl bg-mm-800 hover:bg-mm-700 text-white font-bold transition-colors shadow-sm flex items-center justify-center gap-2 text-sm sm:text-base">
+                                <span>Search</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Action Buttons -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-1">
+                        <a href="#products" class="px-6 py-3.5 rounded-xl bg-mm-800 hover:bg-mm-700 text-white font-bold shadow-md transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-pills text-mm-200"></i>
+                            <span>Order Medicines</span>
+                        </a>
+                        <button id="open-rx-modal-btn" class="px-6 py-3.5 rounded-xl bg-white hover:bg-signblue-50 text-signblue-600 border-2 border-signblue-200 font-bold transition-all flex items-center gap-2 shadow-sm">
+                            <i class="fa-solid fa-file-arrow-up"></i>
+                            <span>Upload Prescription</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Signboard Showcase Card -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-2xl border border-slate-100 sign-glow">
+                        <!-- Mini Signboard Banner -->
+                        <div class="bg-gradient-to-br from-mm-800 via-mm-700 to-mm-900 rounded-2xl p-6 text-white relative overflow-hidden">
+                            <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-signblue-500/20 blur-xl"></div>
+                            <div class="flex items-center justify-between gap-3 mb-4">
+                                <div class="w-14 h-14 rounded-full bg-emerald-500 ring-4 ring-white/25 flex items-center justify-center text-white font-extrabold text-xl shadow-lg">
+                                    MM
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-white/15 backdrop-blur text-xs font-bold border border-white/20">
+                                    <i class="fa-solid fa-circle text-emerald-400 text-[8px] mr-1.5"></i>Open Now
+                                </span>
+                            </div>
+                            <h2 class="text-3xl font-extrabold font-mr tracking-wide drop-shadow">महेश मेडिकल</h2>
+                            <p class="text-mm-100 text-sm font-semibold mt-0.5">Mahesh Medical · Chemist & Druggist</p>
+
+                            <!-- Mini colored category strips mimicking the signboard -->
+                            <div class="flex flex-wrap gap-1.5 mt-4">
+                                <span class="px-2 py-0.5 rounded bg-signblue-600 text-[10px] font-bold font-mr">अ‍ॅलोपॅथिक</span>
+                                <span class="px-2 py-0.5 rounded bg-emerald-600 text-[10px] font-bold font-mr">आयुर्वेदिक</span>
+                                <span class="px-2 py-0.5 rounded bg-purple-600 text-[10px] font-bold font-mr">केमिस्ट</span>
+                                <span class="px-2 py-0.5 rounded bg-teal-600 text-[10px] font-bold font-mr">सर्जिकल</span>
+                                <span class="px-2 py-0.5 rounded bg-amber-500 text-slate-900 text-[10px] font-bold font-mr">कॉस्मेटिक्स</span>
+                            </div>
+                        </div>
+
+                        <!-- Quick Info Grid -->
+                        <div class="grid grid-cols-2 gap-3 mt-5">
+                            <div class="p-4 rounded-2xl bg-mm-50 border border-mm-100">
+                                <p class="text-2xl font-extrabold text-mm-800 flex items-center gap-1">5.0 <i class="fa-solid fa-star text-amber-400 text-lg"></i></p>
+                                <p class="text-xs font-semibold text-slate-600 mt-1">3 Google Reviews</p>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-signblue-50 border border-signblue-100">
+                                <p class="text-2xl font-extrabold text-signblue-600">23:30</p>
+                                <p class="text-xs font-semibold text-slate-600 mt-1">Open Daily till 11:30 PM</p>
+                            </div>
+                        </div>
+
+                        <div class="mt-4 flex items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                                <div class="text-xs">
+                                    <p class="font-bold text-slate-900">100% Genuine Medicines</p>
+                                    <p class="text-slate-500">Quality checked & properly stored</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Category Filter & Product Catalog Section -->
+    <section id="categories" class="py-16 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div id="products" class="scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-mm-700 font-bold text-xs uppercase tracking-widest">Browse Our Shelves</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">Medicines & Healthcare Catalog</h2>
+                    <p class="text-slate-600 mt-1.5 text-sm sm:text-base">Select a category below matching our store sections.</p>
+                </div>
+
+                <!-- Search Active Badge -->
+                <div id="search-indicator" class="hidden items-center gap-2 px-4 py-2 rounded-xl bg-signblue-50 border border-signblue-200 text-signblue-700 text-sm font-semibold">
+                    <span>Results for: "<strong id="search-term-display"></strong>"</span>
+                    <button id="clear-search-btn" class="ml-1 text-signblue-600 hover:text-signblue-900 font-extrabold">✕</button>
+                </div>
+            </div>
+
+            <!-- Signboard Category Filter Tabs -->
+            <div class="flex flex-wrap gap-2.5 mb-8" id="category-filters">
+                <button data-category="All" class="filter-btn px-4 py-2.5 rounded-full text-sm font-bold transition-all bg-mm-800 text-white shadow-sm">
+                    All Products
+                </button>
+                <button data-category="Allopathic" class="filter-btn px-4 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-mm-500 hover:text-mm-700">
+                    Allopathic <span class="font-mr text-xs opacity-80">(अ‍ॅलोपॅथिक)</span>
+                </button>
+                <button data-category="Ayurvedic" class="filter-btn px-4 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-mm-500 hover:text-mm-700">
+                    Ayurvedic <span class="font-mr text-xs opacity-80">(आयुर्वेदिक)</span>
+                </button>
+                <button data-category="Surgical" class="filter-btn px-4 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-mm-500 hover:text-mm-700">
+                    Surgical <span class="font-mr text-xs opacity-80">(सर्जिकल)</span>
+                </button>
+                <button data-category="Cosmetics" class="filter-btn px-4 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-mm-500 hover:text-mm-700">
+                    Cosmetics <span class="font-mr text-xs opacity-80">(कॉस्मेटिक्स)</span>
+                </button>
+                <button data-category="Daily Essentials" class="filter-btn px-4 py-2.5 rounded-full text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-mm-500 hover:text-mm-700">
+                    Daily Essentials
+                </button>
+            </div>
+
+            <!-- Product Grid -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="no-products-msg" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200">
+                <i class="fa-solid fa-box-open text-5xl text-slate-300 mb-4"></i>
+                <h3 class="text-xl font-bold text-slate-700">No medicines found</h3>
+                <p class="text-slate-500 mt-1 text-sm">Try searching another name or switching categories.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Why Choose Mahesh Medical / Services Section -->
+    <section id="services" class="py-16 lg:py-20 bg-white border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-mm-700 font-bold text-xs uppercase tracking-widest">Why Choose Us</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">Services at Mahesh Medical</h2>
+                <p class="text-slate-600 mt-2.5 text-sm sm:text-base">Dedicated to keeping your family healthy with authentic products and reliable late-night availability.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Service 1 -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-mm-300 hover:shadow-lg transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-mm-100 text-mm-800 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-certificate"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-1.5">Genuine Medicines</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">100% authentic, properly stored medicines sourced directly from authorized distributors.</p>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-emerald-300 hover:shadow-lg transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-1.5">Allopathic & Ayurvedic Range</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Complete stock of modern prescription medicines alongside trusted Ayurvedic remedies.</p>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-signblue-300 hover:shadow-lg transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-signblue-100 text-signblue-600 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-kit-medical"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-1.5">Surgical Equipment</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">BP monitors, glucometers, thermometers, bandages, orthopedic belts, and first-aid kits.</p>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-amber-300 hover:shadow-lg transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-1.5">Cosmetics & Personal Care</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Dermatologist-recommended skincare, haircare, baby care, and daily grooming essentials.</p>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-purple-300 hover:shadow-lg transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-file-prescription"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-1.5">Prescription Upload & Quick Pickup</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Upload your prescription photo online and skip the queue with ready-to-pickup orders.</p>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-100 hover:border-teal-300 hover:shadow-lg transition-all">
+                    <div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center text-xl mb-4">
+                        <i class="fa-solid fa-moon"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-1.5">Open Late Till 11:30 PM</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Open every single day until 23:30 so you never have to worry about late-evening needs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Customer Reviews Section -->
+    <section class="py-16 lg:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-6 mb-10">
+            <div>
+                <span class="text-mm-700 font-bold text-xs uppercase tracking-widest">Google Reviews</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">Trusted by Our Community</h2>
+            </div>
+            <div class="flex items-center gap-4 bg-white px-6 py-4 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="text-4xl font-extrabold text-slate-900">5.0</div>
+                <div>
+                    <div class="flex text-amber-400 text-sm gap-0.5">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-500 mt-0.5">Based on 3 Google Reviews</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Review 1 -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex text-amber-400 text-xs gap-0.5">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <span class="text-[11px] font-semibold text-slate-400">Google Review</span>
+                </div>
+                <p class="text-slate-700 text-sm leading-relaxed mb-4">"Very helpful staff and all medicines are available under one roof. Great that they stay open till 11:30 PM for emergencies."</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-mm-100 text-mm-800 font-bold text-sm flex items-center justify-center">S</div>
+                    <div>
+                        <p class="text-sm font-bold text-slate-900">Local Customer</p>
+                        <p class="text-xs text-slate-500">Verified Visitor</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex text-amber-400 text-xs gap-0.5">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <span class="text-[11px] font-semibold text-slate-400">Google Review</span>
+                </div>
+                <p class="text-slate-700 text-sm leading-relaxed mb-4">"Clean, well-organized medical store with both Allopathic and Ayurvedic products. Good collection of surgical and cosmetic items too."</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-signblue-100 text-signblue-600 font-bold text-sm flex items-center justify-center">A</div>
+                    <div>
+                        <p class="text-sm font-bold text-slate-900">Regular Customer</p>
+                        <p class="text-xs text-slate-500">Verified Visitor</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex text-amber-400 text-xs gap-0.5">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                    <span class="text-[11px] font-semibold text-slate-400">Google Review</span>
+                </div>
+                <p class="text-slate-700 text-sm leading-relaxed mb-4">"Genuine medicines and polite service. Always my go-to chemist shop in the area."</p>
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-emerald-100 text-emerald-700 font-bold text-sm flex items-center justify-center">P</div>
+                    <div>
+                        <p class="text-sm font-bold text-slate-900">Happy Patient</p>
+                        <p class="text-xs text-slate-500">Verified Visitor</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Footer -->
+    <footer id="contact" class="bg-mm-950 text-slate-300 pt-14 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-mm-900">
+                <!-- Brand -->
+                <div class="space-y-3.5">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-emerald-500 flex items-center justify-center text-white font-extrabold text-sm ring-2 ring-white/20">
+                            MM
+                        </div>
+                        <div class="leading-tight">
+                            <span class="block text-lg font-extrabold text-white">Mahesh Medical</span>
+                            <span class="block text-xs font-bold text-mm-200 font-mr">महेश मेडिकल</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-mm-200/80 leading-relaxed">
+                        Allopathic • Ayurvedic • Chemist & Druggist • Surgical • Cosmetics
+                    </p>
+                    <p class="text-xs text-amber-400 font-semibold flex items-center gap-1.5">
+                        <i class="fa-solid fa-star"></i> 5.0 Rated Local Pharmacy
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-white font-bold text-sm mb-3.5">Quick Links</h4>
+                    <ul class="space-y-2 text-sm text-mm-100/80">
+                        <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
+                        <li><a href="#categories" class="hover:text-white transition-colors">Categories</a></li>
+                        <li><a href="#products" class="hover:text-white transition-colors">Medicines & Products</a></li>
+                        <li><a href="#services" class="hover:text-white transition-colors">Our Services</a></li>
+                    </ul>
+                </div>
+
+                <!-- Store Hours -->
+                <div>
+                    <h4 class="text-white font-bold text-sm mb-3.5">Store Hours</h4>
+                    <div class="p-3.5 rounded-xl bg-mm-900/70 border border-mm-800 space-y-1.5 text-sm">
+                        <p class="flex items-center gap-2 text-emerald-400 font-bold">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                            Open Daily
+                        </p>
+                        <p class="text-white font-semibold">Closes 11:30 PM (23:30)</p>
+                        <p class="text-xs text-mm-200/70">Available for evening & urgent prescriptions.</p>
+                    </div>
+                </div>
+
+                <!-- WhatsApp & Phone CTA -->
+                <div>
+                    <h4 class="text-white font-bold text-sm mb-3.5">Order on Call / WhatsApp</h4>
+                    <div class="space-y-2.5">
+                        <a href="tel:+919800000000" class="w-full py-2.5 px-4 rounded-xl bg-mm-800 hover:bg-mm-700 text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>+91 98XXX XXXXX (Call)</span>
+                        </a>
+                        <a href="https://wa.me/919800000000?text=Hello%20Mahesh%20Medical%2C%20I%20would%20like%20to%20order%20medicines." target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold flex items-center justify-center gap-2 transition-colors">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>Order via WhatsApp</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-mm-200/60">
+                <p>&copy; 2026 Mahesh Medical (महेश मेडिकल). Demo storefront built for Mahesh Medical.</p>
+                <p>Prices & contact numbers shown are placeholders for demonstration.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 4. Slide-out Shopping Cart Drawer -->
+    <div id="cart-backdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden"></div>
+
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 flex flex-col transform translate-x-full transition-transform duration-300 ease-in-out">
+        <!-- Drawer Header -->
+        <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-mm-50">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-bag-shopping text-mm-800 text-xl"></i>
+                <h2 class="text-lg font-extrabold text-slate-900">Your Cart</h2>
+                <span id="drawer-count-pill" class="px-2.5 py-0.5 rounded-full bg-mm-100 text-mm-800 text-xs font-bold">0 items</span>
+            </div>
+            <button id="close-cart-btn" class="w-9 h-9 rounded-full hover:bg-slate-200 flex items-center justify-center text-slate-600 transition-colors" aria-label="Close cart">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Fulfillment Toggle (Home Delivery vs Store Pickup) -->
+        <div class="px-5 pt-4">
+            <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 text-xs font-bold">
+                <button id="mode-delivery" type="button" class="py-2 rounded-lg bg-white text-mm-800 shadow-sm transition-all">
+                    <i class="fa-solid fa-truck-fast mr-1"></i> Home Delivery
+                </button>
+                <button id="mode-pickup" type="button" class="py-2 rounded-lg text-slate-600 hover:text-slate-900 transition-all">
+                    <i class="fa-solid fa-store mr-1"></i> Store Pickup
+                </button>
+            </div>
+            <p id="fulfillment-note" class="text-[11px] text-slate-500 mt-1.5 text-center">Free home delivery on orders above ₹499.</p>
+        </div>
+
+        <!-- Cart Items -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3.5">
+            <!-- Populated by JS -->
+        </div>
+
+        <!-- Drawer Footer -->
+        <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-3.5">
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-slate-600">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal" class="font-semibold text-slate-900">₹0</span>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                    <span id="delivery-label">Delivery Fee</span>
+                    <span id="cart-delivery" class="font-semibold text-emerald-600">FREE</span>
+                </div>
+                <div class="flex justify-between text-base font-extrabold text-slate-900 pt-2 border-t border-slate-200">
+                    <span>Total Payable</span>
+                    <span id="cart-total">₹0</span>
+                </div>
+            </div>
+            <button id="checkout-btn" class="w-full py-3.5 rounded-xl bg-mm-800 hover:bg-mm-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold shadow-md transition-colors flex items-center justify-center gap-2">
+                <i class="fa-solid fa-check-double"></i>
+                <span>Confirm Demo Order</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Upload Prescription Modal -->
+    <div id="rx-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[60] hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative">
+            <button id="close-rx-modal" class="absolute top-5 right-5 w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="flex items-center gap-3 mb-5">
+                <div class="w-11 h-11 rounded-xl bg-signblue-100 text-signblue-600 flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-file-prescription"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-extrabold text-slate-900">Upload Prescription</h3>
+                    <p class="text-xs text-slate-500">Mahesh Medical (महेश मेडिकल)</p>
+                </div>
+            </div>
+            <form id="rx-form" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">Select Prescription Photo / PDF *</label>
+                    <input type="file" id="rx-file" accept="image/*,.pdf" required class="w-full text-sm text-slate-600 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-mm-50 file:text-mm-800 hover:file:bg-mm-100 border border-slate-200 rounded-xl p-1.5">
+                </div>
+                <div>
+                    <label for="rx-phone" class="block text-sm font-semibold text-slate-700 mb-1.5">Mobile Number *</label>
+                    <input type="tel" id="rx-phone" required placeholder="e.g., +91 98XXX XXXXX" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-mm-600 focus:ring-2 focus:ring-mm-100 outline-none text-sm">
+                </div>
+                <div>
+                    <label for="rx-note" class="block text-sm font-semibold text-slate-700 mb-1.5">Notes (Optional)</label>
+                    <textarea id="rx-note" rows="2" placeholder="Delivery or Store Pickup preference..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-mm-600 focus:ring-2 focus:ring-mm-100 outline-none text-sm"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-mm-800 hover:bg-mm-700 text-white font-bold text-sm shadow-md transition-colors">
+                    Submit Prescription (Demo)
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Confirmation Modal -->
+    <div id="order-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[70] hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-8 text-center shadow-2xl">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-4">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <h3 class="text-2xl font-extrabold text-slate-900 mb-2">Order Confirmed!</h3>
+            <p class="text-slate-600 text-sm mb-6">
+                Thank you for ordering from <strong>Mahesh Medical</strong>. Order <strong id="modal-order-id">#MM-1024</strong> (<span id="modal-order-mode">Home Delivery</span>) for <strong id="modal-order-total">₹0</strong> has been placed.
+            </p>
+            <button id="close-order-modal" class="w-full py-3 rounded-xl bg-mm-800 hover:bg-mm-700 text-white font-bold transition-colors">Continue Shopping</button>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast-notification" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[80] pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
+        <div class="px-5 py-3 rounded-xl bg-mm-950 text-white text-sm font-semibold shadow-xl flex items-center gap-2.5">
+            <i class="fa-solid fa-circle-check text-emerald-400"></i>
+            <span id="toast-message">Added to cart!</span>
+        </div>
+    </div>
+
+    <!-- Vanilla JS Logic -->
+    <script>
+        // --- Product Data matching Signboard Categories ---
+        const products = [
+            { id: 1, name: "Dolo 650mg Paracetamol", category: "Allopathic", mrTag: "अ‍ॅलोपॅथिक", pack: "Strip of 15 Tablets", mrp: 38, price: 32, discount: "15% OFF", icon: "fa-pills", color: "bg-signblue-50 text-signblue-600" },
+            { id: 2, name: "Pan-D Gastro Capsule", category: "Allopathic", mrTag: "अ‍ॅलोपॅथिक", pack: "Strip of 15 Capsules", mrp: 215, price: 185, discount: "14% OFF", icon: "fa-capsules", color: "bg-signblue-50 text-signblue-600" },
+            { id: 3, name: "Himalaya Ashwagandha", category: "Ayurvedic", mrTag: "आयुर्वेदिक", pack: "Bottle of 60 Tablets", mrp: 250, price: 215, discount: "14% OFF", icon: "fa-leaf", color: "bg-emerald-50 text-emerald-700" },
+            { id: 4, name: "Dabur Chyawanprash", category: "Ayurvedic", mrTag: "आयुर्वेदिक", pack: "500g Jar", mrp: 245, price: 220, discount: "10% OFF", icon: "fa-mortar-pestle", color: "bg-emerald-50 text-emerald-700" },
+            { id: 5, name: "Digital Thermometer Pro", category: "Surgical", mrTag: "सर्जिकल", pack: "1 Unit (Fast Read)", mrp: 350, price: 279, discount: "20% OFF", icon: "fa-thermometer", color: "bg-teal-50 text-teal-700" },
+            { id: 6, name: "Crepe Bandage (6 inch)", category: "Surgical", mrTag: "सर्जिकल", pack: "1 Roll with Clips", mrp: 165, price: 135, discount: "18% OFF", icon: "fa-bandage", color: "bg-teal-50 text-teal-700" },
+            { id: 7, name: "Cetaphil Gentle Cleanser", category: "Cosmetics", mrTag: "कॉस्मेटिक्स", pack: "125ml Bottle", mrp: 429, price: 385, discount: "10% OFF", icon: "fa-pump-soap", color: "bg-amber-50 text-amber-700" },
+            { id: 8, name: "Nivea Soft Light Cream", category: "Cosmetics", mrTag: "कॉस्मेटिक्स", pack: "100ml Tub", mrp: 210, price: 179, discount: "15% OFF", icon: "fa-wand-magic-sparkles", color: "bg-amber-50 text-amber-700" },
+            { id: 9, name: "Dettol Antiseptic Liquid", category: "Daily Essentials", mrTag: "दैनंदिन गरज", pack: "250ml Bottle", mrp: 175, price: 155, discount: "11% OFF", icon: "fa-bottle-droplet", color: "bg-purple-50 text-purple-700" },
+            { id: 10, name: "ORS Electral Powder", category: "Daily Essentials", mrTag: "दैनंदिन गरज", pack: "Pack of 4 Sachets", mrp: 88, price: 78, discount: "11% OFF", icon: "fa-glass-water", color: "bg-purple-50 text-purple-700" },
+            { id: 11, name: "Volini Pain Relief Spray", category: "Allopathic", mrTag: "अ‍ॅलोपॅथिक", pack: "60g Aerosol Bottle", mrp: 245, price: 210, discount: "14% OFF", icon: "fa-spray-can", color: "bg-signblue-50 text-signblue-600" },
+            { id: 12, name: "Contour Blood Sugar Strips", category: "Surgical", mrTag: "सर्जिकल", pack: "Pack of 25 Strips", mrp: 699, price: 625, discount: "10% OFF", icon: "fa-kit-medical", color: "bg-teal-50 text-teal-700" }
+        ];
+
+        // --- State ---
+        let activeCategory = "All";
+        let searchQuery = "";
+        let cart = [];
+        let fulfillmentMode = "delivery"; // "delivery" or "pickup"
+
+        // --- DOM References ---
+        const productGrid = document.getElementById("product-grid");
+        const noProductsMsg = document.getElementById("no-products-msg");
+        const filterBtns = document.querySelectorAll(".filter-btn");
+        const heroSearchInput = document.getElementById("hero-search-input");
+        const heroSearchBtn = document.getElementById("hero-search-btn");
+        const navSearchBtn = document.getElementById("nav-search-btn");
+        const searchIndicator = document.getElementById("search-indicator");
+        const searchTermDisplay = document.getElementById("search-term-display");
+        const clearSearchBtn = document.getElementById("clear-search-btn");
+
+        // Cart DOM
+        const openCartBtn = document.getElementById("open-cart-btn");
+        const closeCartBtn = document.getElementById("close-cart-btn");
+        const cartDrawer = document.getElementById("cart-drawer");
+        const cartBackdrop = document.getElementById("cart-backdrop");
+        const cartBadge = document.getElementById("cart-badge");
+        const drawerCountPill = document.getElementById("drawer-count-pill");
+        const cartItemsContainer = document.getElementById("cart-items-container");
+        const cartSubtotalEl = document.getElementById("cart-subtotal");
+        const cartDeliveryEl = document.getElementById("cart-delivery");
+        const deliveryLabelEl = document.getElementById("delivery-label");
+        const cartTotalEl = document.getElementById("cart-total");
+        const checkoutBtn = document.getElementById("checkout-btn");
+        const modeDeliveryBtn = document.getElementById("mode-delivery");
+        const modePickupBtn = document.getElementById("mode-pickup");
+        const fulfillmentNote = document.getElementById("fulfillment-note");
+
+        // Modals & Toast
+        const rxModal = document.getElementById("rx-modal");
+        const openRxModalBtn = document.getElementById("open-rx-modal-btn");
+        const closeRxModalBtn = document.getElementById("close-rx-modal");
+        const rxForm = document.getElementById("rx-form");
+        const orderModal = document.getElementById("order-modal");
+        const modalOrderId = document.getElementById("modal-order-id");
+        const modalOrderMode = document.getElementById("modal-order-mode");
+        const modalOrderTotal = document.getElementById("modal-order-total");
+        const closeOrderModalBtn = document.getElementById("close-order-modal");
+        const toastEl = document.getElementById("toast-notification");
+        const toastMessageEl = document.getElementById("toast-message");
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+        const mobileMenu = document.getElementById("mobile-menu");
+
+        // --- Toast Helper ---
+        let toastTimeout;
+        function showToast(msg) {
+            toastMessageEl.textContent = msg;
+            toastEl.classList.remove("opacity-0", "translate-y-4");
+            toastEl.classList.add("opacity-100", "translate-y-0");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toastEl.classList.add("opacity-0", "translate-y-4");
+                toastEl.classList.remove("opacity-100", "translate-y-0");
+            }, 2500);
+        }
+
+        // --- Render Products ---
+        function renderProducts() {
+            const filtered = products.filter(item => {
+                const matchesCat = activeCategory === "All" || item.category === activeCategory;
+                const q = searchQuery.toLowerCase();
+                const matchesSearch = item.name.toLowerCase().includes(q) ||
+                                      item.category.toLowerCase().includes(q) ||
+                                      item.mrTag.includes(searchQuery);
+                return matchesCat && matchesSearch;
+            });
+
+            if (searchQuery.trim() !== "") {
+                searchIndicator.classList.remove("hidden");
+                searchIndicator.classList.add("flex");
+                searchTermDisplay.textContent = searchQuery;
+            } else {
+                searchIndicator.classList.add("hidden");
+                searchIndicator.classList.remove("flex");
+            }
+
+            if (filtered.length === 0) {
+                productGrid.innerHTML = "";
+                noProductsMsg.classList.remove("hidden");
+                return;
+            }
+
+            noProductsMsg.classList.add("hidden");
+            productGrid.innerHTML = filtered.map(p => `
+                <article class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col justify-between hover:shadow-xl hover:border-mm-400 transition-all group relative">
+                    <span class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-extrabold z-10">${p.discount}</span>
+                    <div>
+                        <div class="w-full h-32 rounded-xl ${p.color} flex items-center justify-center text-4xl mb-3.5 group-hover:scale-[1.03] transition-transform">
+                            <i class="fa-solid ${p.icon}"></i>
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-wrap mb-1.5">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-mm-800 bg-mm-50 px-2 py-0.5 rounded">${p.category}</span>
+                            <span class="text-[10px] font-bold font-mr text-slate-500 bg-slate-100 px-2 py-0.5 rounded">${p.mrTag}</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 text-base leading-snug">${p.name}</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">${p.pack}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-xs text-slate-400 line-through block">₹${p.mrp}</span>
+                            <span class="text-lg font-extrabold text-slate-900">₹${p.price}</span>
+                        </div>
+                        <button onclick="addToCart(${p.id})" class="px-3.5 py-2 rounded-xl bg-mm-800 hover:bg-mm-700 active:scale-95 text-white text-xs font-bold shadow-sm transition-all flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        // --- Category Tabs ---
+        filterBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove("bg-mm-800", "text-white", "shadow-sm");
+                    b.classList.add("bg-white", "text-slate-700", "border", "border-slate-200");
+                });
+                btn.classList.add("bg-mm-800", "text-white", "shadow-sm");
+                btn.classList.remove("bg-white", "text-slate-700", "border", "border-slate-200");
+                activeCategory = btn.getAttribute("data-category");
+                renderProducts();
+            });
+        });
+
+        // --- Search Handling ---
+        function performSearch() {
+            searchQuery = heroSearchInput.value.trim();
+            renderProducts();
+            document.getElementById("products").scrollIntoView({ behavior: "smooth" });
+        }
+        heroSearchBtn.addEventListener("click", performSearch);
+        heroSearchInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") performSearch();
+        });
+        navSearchBtn.addEventListener("click", () => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            setTimeout(() => heroSearchInput.focus(), 400);
+        });
+        clearSearchBtn.addEventListener("click", () => {
+            searchQuery = "";
+            heroSearchInput.value = "";
+            renderProducts();
+        });
+
+        // --- Cart Functions ---
+        function addToCart(id) {
+            const prod = products.find(p => p.id === id);
+            const existing = cart.find(i => i.id === id);
+            if (existing) existing.qty++;
+            else cart.push({ ...prod, qty: 1 });
+            updateCartUI();
+            showToast(`${prod.name} added to cart`);
+        }
+
+        function updateQty(id, delta) {
+            const idx = cart.findIndex(i => i.id === id);
+            if (idx > -1) {
+                cart[idx].qty += delta;
+                if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            }
+            updateCartUI();
+        }
+
+        function removeItem(id) {
+            cart = cart.filter(i => i.id !== id);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((s, i) => s + i.qty, 0);
+            cartBadge.textContent = totalQty;
+            drawerCountPill.textContent = `${totalQty} ${totalQty === 1 ? "item" : "items"}`;
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 rounded-full bg-slate-100 text-slate-300 flex items-center justify-center text-3xl mb-3">
+                            <i class="fa-solid fa-cart-arrow-down"></i>
+                        </div>
+                        <p class="font-bold text-slate-700">Your cart is empty</p>
+                        <p class="text-xs text-slate-500 mt-1">Add medicines from Mahesh Medical catalog.</p>
+                    </div>
+                `;
+                cartSubtotalEl.textContent = "₹0";
+                cartDeliveryEl.textContent = "₹0";
+                cartTotalEl.textContent = "₹0";
+                checkoutBtn.disabled = true;
+                return;
+            }
+
+            checkoutBtn.disabled = false;
+            cartItemsContainer.innerHTML = cart.map(item => `
+                <div class="flex items-center gap-3 p-3 rounded-xl border border-slate-200 bg-white">
+                    <div class="w-12 h-12 rounded-lg ${item.color} flex items-center justify-center text-lg shrink-0">
+                        <i class="fa-solid ${item.icon}"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-bold text-slate-900 text-sm truncate">${item.name}</h4>
+                        <p class="text-xs text-slate-500">₹${item.price} each</p>
+                        <div class="flex items-center gap-2 mt-1.5">
+                            <button onclick="updateQty(${item.id}, -1)" class="w-6 h-6 rounded bg-slate-100 hover:bg-slate-200 font-bold text-xs">−</button>
+                            <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                            <button onclick="updateQty(${item.id}, 1)" class="w-6 h-6 rounded bg-slate-100 hover:bg-slate-200 font-bold text-xs">+</button>
+                            <button onclick="removeItem(${item.id})" class="ml-2 text-rose-500 hover:text-rose-700 text-xs" title="Remove"><i class="fa-regular fa-trash-can"></i></button>
+                        </div>
+                    </div>
+                    <p class="font-extrabold text-slate-900 text-sm">₹${item.price * item.qty}</p>
+                </div>
+            `).join("");
+
+            const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+            const fee = (fulfillmentMode === "pickup" || subtotal >= 499) ? 0 : 40;
+            cartSubtotalEl.textContent = `₹${subtotal}`;
+            deliveryLabelEl.textContent = fulfillmentMode === "pickup" ? "Store Pickup" : "Delivery Fee";
+            cartDeliveryEl.textContent = fee === 0 ? "FREE" : `₹${fee}`;
+            cartDeliveryEl.className = fee === 0 ? "font-semibold text-emerald-600" : "font-semibold text-slate-900";
+            cartTotalEl.textContent = `₹${subtotal + fee}`;
+        }
+
+        // Delivery / Pickup Toggle
+        modeDeliveryBtn.addEventListener("click", () => {
+            fulfillmentMode = "delivery";
+            modeDeliveryBtn.className = "py-2 rounded-lg bg-white text-mm-800 shadow-sm transition-all";
+            modePickupBtn.className = "py-2 rounded-lg text-slate-600 hover:text-slate-900 transition-all";
+            fulfillmentNote.textContent = "Free home delivery on orders above ₹499.";
+            updateCartUI();
+        });
+        modePickupBtn.addEventListener("click", () => {
+            fulfillmentMode = "pickup";
+            modePickupBtn.className = "py-2 rounded-lg bg-white text-mm-800 shadow-sm transition-all";
+            modeDeliveryBtn.className = "py-2 rounded-lg text-slate-600 hover:text-slate-900 transition-all";
+            fulfillmentNote.textContent = "Pick up your order at Mahesh Medical counter (Open till 11:30 PM).";
+            updateCartUI();
+        });
+
+        // Open / Close Cart Drawer
+        function openCart() {
+            cartBackdrop.classList.remove("hidden");
+            cartDrawer.classList.add("drawer-open");
+            document.body.classList.add("overflow-hidden");
+        }
+        function closeCart() {
+            cartBackdrop.classList.add("hidden");
+            cartDrawer.classList.remove("drawer-open");
+            document.body.classList.remove("overflow-hidden");
+        }
+        openCartBtn.addEventListener("click", openCart);
+        closeCartBtn.addEventListener("click", closeCart);
+        cartBackdrop.addEventListener("click", closeCart);
+
+        // Checkout Confirmation
+        checkoutBtn.addEventListener("click", () => {
+            if (cart.length === 0) return;
+            modalOrderId.textContent = `#MM-${Math.floor(1000 + Math.random() * 9000)}`;
+            modalOrderMode.textContent = fulfillmentMode === "pickup" ? "Store Pickup at Mahesh Medical" : "Home Delivery";
+            modalOrderTotal.textContent = cartTotalEl.textContent;
+            closeCart();
+            orderModal.classList.remove("hidden");
+            orderModal.classList.add("flex");
+            cart = [];
+            updateCartUI();
+        });
+        closeOrderModalBtn.addEventListener("click", () => {
+            orderModal.classList.add("hidden");
+            orderModal.classList.remove("flex");
+        });
+
+        // Prescription Modal
+        openRxModalBtn.addEventListener("click", () => {
+            rxModal.classList.remove("hidden");
+            rxModal.classList.add("flex");
+        });
+        closeRxModalBtn.addEventListener("click", () => {
+            rxModal.classList.add("hidden");
+            rxModal.classList.remove("flex");
+        });
+        rxForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            rxModal.classList.add("hidden");
+            rxModal.classList.remove("flex");
+            rxForm.reset();
+            showToast("Prescription uploaded! We will contact you shortly.");
+        });
+
+        // Mobile Menu Toggle
+        mobileMenuBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
+        document.querySelectorAll(".mobile-link").forEach(l => l.addEventListener("click", () => mobileMenu.classList.add("hidden")));
+
+        // Init
+        renderProducts();
+        updateCartUI();
+    </script>
+</body>
+</html>
